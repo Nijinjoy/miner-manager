@@ -1,39 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name') }} · @yield('title')</title>
-    <style>
-        body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
-        nav { display: flex; gap: 1rem; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: .75rem; margin-bottom: 1.5rem; }
-        nav form { margin-left: auto; }
-        input, button { font: inherit; padding: .35rem .5rem; }
-        label { display: block; margin: .5rem 0 .2rem; }
-        table { width: 100%; border-collapse: collapse; } td, th { border-bottom: 1px solid #eee; padding: .4rem; text-align: left; vertical-align: top; }
-        .status { background: #e8f5e9; padding: .5rem .75rem; border-radius: 4px; }
-        .errors { background: #fdecea; padding: .5rem .75rem; border-radius: 4px; }
-    </style>
-</head>
+<head>@include('partials.head')</head>
 <body>
-<nav>
-    <strong>{{ config('app.name') }}</strong>
-    @auth
-        <a href="{{ route('miners.index') }}">Miners</a>
-        <a href="{{ route('profile.edit') }}">Profile</a>
-        <a href="{{ route('two-factor.show') }}">2FA</a>
-        <form method="POST" action="{{ route('logout') }}">@csrf <button>Log out</button></form>
-    @else
-        <a href="{{ route('login') }}">Log in</a>
-        <a href="{{ route('register') }}">Register</a>
-    @endauth
-</nav>
-
-@if (session('status')) <p class="status">{{ session('status') }}</p> @endif
-@if ($errors->any())
-    <div class="errors"><ul>@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
-@endif
-
-@yield('content')
+<header class="topbar">
+    <div class="inner">
+        <a href="{{ route('miners.index') }}" class="brand"><span class="brand-mark">⛏</span> {{ config('app.name') }}</a>
+        <nav class="nav">
+            <a href="{{ route('miners.index') }}" @class(['active' => request()->routeIs('miners.*')])>Miners</a>
+            <a href="{{ route('profile.edit') }}" @class(['active' => request()->routeIs('profile.*')])>Profile</a>
+            <a href="{{ route('two-factor.show') }}" @class(['active' => request()->routeIs('two-factor.*')])>Security</a>
+        </nav>
+        <div class="user">
+            @if (auth()->user()->avatar_path)
+                <img src="{{ route('profile.avatar.show') }}" alt="" class="avatar">
+            @else
+                <span class="avatar">{{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+            @endif
+            <span class="name">{{ auth()->user()->name }}</span>
+            <form method="POST" action="{{ route('logout') }}">@csrf <button class="link-btn">Log out</button></form>
+        </div>
+    </div>
+</header>
+<main class="container">
+    @include('partials.alerts')
+    @yield('content')
+</main>
 </body>
 </html>

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use LogicException;
 
 /**
@@ -21,6 +22,11 @@ class PoolChangeLog extends Model
     protected function casts(): array
     {
         return ['created_at' => 'datetime'];
+    }
+
+    public function miner(): BelongsTo
+    {
+        return $this->belongsTo(Miner::class);
     }
 
     protected static function booted(): void

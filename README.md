@@ -16,9 +16,25 @@ A small Laravel 13 app (PHP 8.3) where a logged-in user manages their own mining
 composer install
 cp .env.example .env && php artisan key:generate
 touch database/database.sqlite && php artisan migrate
+php artisan db:seed         # optional demo account: demo@example.com / demo-password-123
 php artisan serve           # http://127.0.0.1:8000
 php artisan test            # 30 tests
 ```
+
+## Screens
+
+Plain Blade + one CSS file (`public/css/app.css`) and a tiny optional script (`public/js/app.js`). No npm build step, and every page works without JavaScript. It works on phones too.
+
+| Miners | Pool change with an inline error |
+|---|---|
+| ![Miners](docs/screenshots/3-miners.png) | ![Error](docs/screenshots/4-miners-error.png) |
+| **Two-factor setup** | **Profile picture** |
+| ![2FA](docs/screenshots/5-security.png) | ![Profile](docs/screenshots/8-profile-uploaded.png) |
+
+- **Miners page:** fleet stats, each miner's pool with an SSL/TCP badge, "Change pool" opens an inline form on that row, and errors show under the right row (separate `pool` error bag). Add-miner form with examples and format hints. "Recent pool changes" shows the user's own audit trail.
+- **Security page:** 3-step 2FA setup (install app, scan QR or copy key, enter code), with an on/off status badge.
+- **Profile:** avatar shown in the top bar and on the profile, with a click-to-choose upload box and a local preview before upload.
+- **Login / register / 2FA code:** centred cards, field-level errors, a password hint, and a large code input that only accepts digits.
 
 ## What is in it
 

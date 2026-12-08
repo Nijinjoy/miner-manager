@@ -7,6 +7,9 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateMinerPoolRequest extends FormRequest
 {
+    /** Separate error bag so the miners page can show the error under the right row. */
+    protected $errorBag = 'pool';
+
     /**
      * Ownership check. Runs BEFORE validation, and a failure returns 403.
      * The miner comes from route model binding, so a missing id is already a 404.
@@ -14,6 +17,11 @@ class UpdateMinerPoolRequest extends FormRequest
     public function authorize(): bool
     {
         return $this->user()->can('update', $this->route('miner'));
+    }
+
+    public function attributes(): array
+    {
+        return ['pool_url' => 'pool URL', 'ip_address' => 'IP address'];
     }
 
     public function rules(): array

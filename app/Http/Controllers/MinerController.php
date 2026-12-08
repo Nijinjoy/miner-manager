@@ -15,9 +15,15 @@ class MinerController extends Controller
 {
     public function index(Request $request): View
     {
+        $user = $request->user();
+
+        // Only the current user's miners and their own audit entries are ever shown.
+        $logs = PoolChangeLog::where('user_id', $user->id);
+
         return view('miners.index', [
-            // Only the current user's miners are ever listed.
-            'miners' => $request->user()->miners()->latest()->get(),
+            'miners' => $user->miners()->latest()->get(),
+            'recentChanges' => (clone $logs)->with('miner')->latest('id')->take(8)->get(),
+            'changesToday' => (clone $logs)->where('created_at', '>=', now()->subDay())->count(),
         ]);
     }
 

@@ -12,6 +12,11 @@ class StoreMinerRequest extends FormRequest
         return $this->user() !== null;
     }
 
+    public function attributes(): array
+    {
+        return ['pool_url' => 'pool URL', 'ip_address' => 'IP address'];
+    }
+
     public function rules(): array
     {
         return [
