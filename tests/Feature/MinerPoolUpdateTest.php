@@ -90,7 +90,7 @@ class MinerPoolUpdateTest extends TestCase
 
         $this->actingAs($owner)
             ->patch(route('miners.pool.update', $miner), ['pool_url' => $url])
-            ->assertSessionHasErrors('pool_url');
+            ->assertSessionHasErrors('pool_url', null, 'pool');
 
         $this->assertSame($before, $miner->fresh()->pool_url);
     }
@@ -118,6 +118,8 @@ class MinerPoolUpdateTest extends TestCase
             $this->actingAs($owner)
                 ->patch(route('miners.pool.update', $miner), ['pool_url' => $url])
                 ->assertSessionHasNoErrors();
+
+            $this->assertSame($url, $miner->fresh()->pool_url);
         }
     }
 
