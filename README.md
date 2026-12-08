@@ -13,7 +13,7 @@ A small Laravel 13 app (PHP 8.3) where a logged-in user manages their own mining
 | 4. AI workflow | "AI workflow" at the end |
 | Step-by-step walkthrough | [`HOW-IT-WORKS.md`](HOW-IT-WORKS.md) |
 
- Run it locally
+## Run it locally
 
 ```bash
 composer install
@@ -97,10 +97,10 @@ The rule: whoever owns the web server (`www-data`, or an attacker who got a shel
 
 ## AI workflow
 
-Tool used: Claude Code. I used it to set up the Laravel project, build the security features, write the tests and draft the documentation. I then read through the code, ran the tests myself, and made sure I can explain how each part works.
+**Tool used:** Claude Code. I used it to set up the Laravel project, build the security features, write the tests and draft the documentation. I then read through the code, ran the tests myself, and made sure I can explain how each part works.
 
-Where the AI got it wrong: For the avatar upload, the AI wrote a test expecting that a real JPEG image named `avatar.php` would be accepted and then saved safely as a .jpg. It assumed Laravel only checks the file's content, not its name.
+**Where the AI got it wrong:** For the avatar upload, the AI wrote a test expecting that a real JPEG image named `avatar.php` would be accepted and then saved safely as a .jpg. It assumed Laravel only checks the file's content, not its name.
 
-How it was caught: When the tests ran, that test failed. Laravel rejected the file. In Laravel's validation code, the `mimes` rule calls `shouldBlockPhpUpload()`, which refuses any file whose name ends in .php, .phtml or .phar, even if the content is a real image. So the app was safer than the AI expected, but the test was checking the wrong thing. The test was changed to expect rejection, and the README was updated.
+**How it was caught:** When the tests ran, that test failed. Laravel rejected the file. In Laravel's validation code, the `mimes` rule calls `shouldBlockPhpUpload()`, which refuses any file whose name ends in .php, .phtml or .phar, even if the content is a real image. So the app was safer than the AI expected, but the test was checking the wrong thing. The test was changed to expect rejection, and the README was updated.
 
-What I learned: AI can sound sure about how a framework behaves, and still be wrong, especially between versions. Running the tests and checking the framework's own code is how you find out what really happens.
+**What I learned:** AI can sound sure about how a framework behaves, and still be wrong, especially between versions. Running the tests and checking the framework's own code is how you find out what really happens.
