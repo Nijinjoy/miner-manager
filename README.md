@@ -13,7 +13,7 @@ A small Laravel 13 app (PHP 8.3) where a logged-in user manages their own mining
 | 4. AI workflow | "AI workflow" at the end |
 | Step-by-step walkthrough | [`HOW-IT-WORKS.md`](HOW-IT-WORKS.md) |
 
-## Run it locally
+ Run it locally
 
 ```bash
 composer install
@@ -97,10 +97,10 @@ The rule: whoever owns the web server (`www-data`, or an attacker who got a shel
 
 ## AI workflow
 
-> Rewrite this section in your own words, and add your own examples from when you build or change it.
+Tool used: Claude Code. I used it to set up the Laravel project, build the security features, write the tests and draft the documentation. I then read through the code, ran the tests myself, and made sure I can explain how each part works.
 
-**Tool:** Claude Code (Claude Opus 5.5), for scaffolding, the security layers, tests and first drafts of the docs. I reviewed every file, ran the test suite after each change, and I'm able to explain each decision above.
+Where the AI got it wrong: For the avatar upload, the AI wrote a test expecting that a real JPEG image named `avatar.php` would be accepted and then saved safely as a .jpg. It assumed Laravel only checks the file's content, not its name.
 
-**Where the AI got it wrong:** The AI wrote a test assuming that a real JPEG uploaded under the name `avatar.php` would **pass** validation (and then be safely renamed to `.jpg`). It believed Laravel's `mimes` rule only looks at file contents. Running `php artisan test` showed the test failing: the upload was rejected with "must be a file of type: jpg, jpeg, png, webp". Reading `vendor/laravel/framework/.../ValidatesAttributes.php` showed why: `validateMimes()` calls `shouldBlockPhpUpload()`, which rejects any file whose client name ends in `.php`, `.phtml`, `.phar` and similar, even if the bytes are a valid image. The code was safer than the AI thought, but the test was asserting the wrong behaviour. I fixed the test to expect rejection and updated the README.
+How it was caught: When the tests ran, that test failed. Laravel rejected the file. In Laravel's validation code, the `mimes` rule calls `shouldBlockPhpUpload()`, which refuses any file whose name ends in .php, .phtml or .phar, even if the content is a real image. So the app was safer than the AI expected, but the test was checking the wrong thing. The test was changed to expect rejection, and the README was updated.
 
-**How I caught it:** Writing the tests first and running the full suite, rather than trusting the AI's explanation. Lesson: AI is confident about framework behaviour that changes between versions. Check it against the real framework (tests, docs, `vendor/` source).
+What I learned: AI can sound sure about how a framework behaves, and still be wrong, especially between versions. Running the tests and checking the framework's own code is how you find out what really happens.
