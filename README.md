@@ -8,6 +8,7 @@ A small Laravel 13 app (PHP 8.3) where a logged-in user manages their own mining
 | 2. Code review | [`REVIEW.md`](REVIEW.md) |
 | 3. Deploy + backups | "Deployment" below, plus [`deploy/nginx-miner-manager.conf`](deploy/nginx-miner-manager.conf) |
 | 4. AI workflow | "AI workflow" at the end |
+| Step-by-step walkthrough | [`HOW-IT-WORKS.md`](HOW-IT-WORKS.md) |
 
 ## Run it locally
 
