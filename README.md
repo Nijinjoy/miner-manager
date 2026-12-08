@@ -1,5 +1,8 @@
 # Miner Manager
 
+[![Tests](https://github.com/Nijinjoy/miner-manager/actions/workflows/tests.yml/badge.svg)](https://github.com/Nijinjoy/miner-manager/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A small Laravel 13 app (PHP 8.3) where a logged-in user manages their own mining machines.
 
 | Part | Where |
@@ -19,6 +22,7 @@ touch database/database.sqlite && php artisan migrate
 php artisan db:seed         # optional demo account: demo@example.com / demo-password-123
 php artisan serve           # http://127.0.0.1:8000
 php artisan test            # 30 tests
+vendor/bin/pint --test      # code style check (also runs in CI)
 ```
 
 ## Screens
